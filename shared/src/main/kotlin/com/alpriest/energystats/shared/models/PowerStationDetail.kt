@@ -1,6 +1,8 @@
 package com.alpriest.energystats.shared.models
 
-data class PowerStationDetail(val stationName: String, val capacity: Double, val timezone: String) {
+import com.google.gson.annotations.SerializedName
+
+data class PowerStationDetail(@field:SerializedName("stationName") val stationName: String, @field:SerializedName("capacity") val capacity: Double, @field:SerializedName("timezone") val timezone: String) {
     companion object {
         val defaults: PowerStationDetail
             get() {

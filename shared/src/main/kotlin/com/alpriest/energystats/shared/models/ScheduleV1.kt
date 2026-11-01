@@ -1,5 +1,7 @@
 package com.alpriest.energystats.shared.models
 
+import com.google.gson.annotations.SerializedName
+
 import com.alpriest.energystats.shared.models.ScheduleV3.Companion.MAX_PHASES_COUNT
 import com.alpriest.energystats.shared.models.network.SchedulePhaseRequest
 import com.alpriest.energystats.shared.models.network.Time
@@ -11,8 +13,8 @@ private val Boolean.intValue: Int
     }
 
 data class ScheduleV1(
-    val name: String,
-    val phases: List<SchedulePhaseV1>
+    @field:SerializedName("name") val name: String,
+    @field:SerializedName("phases") val phases: List<SchedulePhaseV1>
 ) {
     fun isValid(): Boolean {
         val phasesToCheck = phases.filter {
@@ -47,14 +49,14 @@ data class ScheduleV1(
 }
 
 data class SchedulePhaseV1(
-    val id: String,
-    val start: Time,
-    val end: Time,
-    val mode: WorkMode,
-    val forceDischargePower: Int,
-    val forceDischargeSOC: Int,
-    val minSocOnGrid: Int,
-    val maxSOC: Int?
+    @field:SerializedName("id") val id: String,
+    @field:SerializedName("start") val start: Time,
+    @field:SerializedName("end") val end: Time,
+    @field:SerializedName("mode") val mode: WorkMode,
+    @field:SerializedName("forceDischargePower") val forceDischargePower: Int,
+    @field:SerializedName("forceDischargeSOC") val forceDischargeSOC: Int,
+    @field:SerializedName("minSocOnGrid") val minSocOnGrid: Int,
+    @field:SerializedName("maxSOC") val maxSOC: Int?
 ) {
     constructor(
         start: Time,
@@ -140,9 +142,9 @@ data class SchedulePhaseV1(
 }
 
 data class ScheduleTemplateV1(
-    val id: String,
-    val name: String,
-    val phases: List<SchedulePhaseV1>
+    @field:SerializedName("id") val id: String,
+    @field:SerializedName("name") val name: String,
+    @field:SerializedName("phases") val phases: List<SchedulePhaseV1>
 )
 
 val Int.toBoolean: Boolean

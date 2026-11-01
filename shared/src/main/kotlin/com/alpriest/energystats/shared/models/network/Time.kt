@@ -1,13 +1,15 @@
 package com.alpriest.energystats.shared.models.network
 
+import com.google.gson.annotations.SerializedName
+
 import com.alpriest.energystats.shared.models.TimeType
 import kotlinx.serialization.Serializable
 import java.time.LocalDateTime
 
 @Serializable
 data class Time(
-    val hour: Int,
-    val minute: Int
+    @field:SerializedName("hour") val hour: Int,
+    @field:SerializedName("minute") val minute: Int
 ) : Comparable<Time> {
     constructor(totalMinutes: Int): this(totalMinutes / 60, totalMinutes % 60)
 

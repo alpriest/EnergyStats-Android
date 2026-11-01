@@ -1,5 +1,7 @@
 package com.alpriest.energystats.shared.models
 
+import com.google.gson.annotations.SerializedName
+
 import com.alpriest.energystats.shared.models.network.SchedulePhaseRequest
 import com.alpriest.energystats.shared.models.network.SchedulePhaseResponse
 import com.alpriest.energystats.shared.models.network.ScheduleResponse
@@ -7,8 +9,8 @@ import com.alpriest.energystats.shared.models.network.Time
 import java.util.UUID
 
 data class ScheduleV3(
-    val name: String,
-    val phases: List<SchedulePhaseV3>
+    @field:SerializedName("name") val name: String,
+    @field:SerializedName("phases") val phases: List<SchedulePhaseV3>
 ) {
     fun isValid(): Boolean {
         for ((index, phase) in phases.withIndex()) {
@@ -52,11 +54,11 @@ data class ScheduleV3(
 }
 
 data class SchedulePhaseV3(
-    val id: String,
-    val start: Time,
-    val end: Time,
-    val mode: WorkMode,
-    val extraParam: Map<String, Double>
+    @field:SerializedName("id") val id: String,
+    @field:SerializedName("start") val start: Time,
+    @field:SerializedName("end") val end: Time,
+    @field:SerializedName("mode") val mode: WorkMode,
+    @field:SerializedName("extraParam") val extraParam: Map<String, Double>
 ) {
     constructor(
         start: Time,
@@ -135,9 +137,9 @@ data class SchedulePhaseV3(
 }
 
 data class ScheduleTemplateV3(
-    val id: String,
-    val name: String,
-    val phases: List<SchedulePhaseV3>
+    @field:SerializedName("id") val id: String,
+    @field:SerializedName("name") val name: String,
+    @field:SerializedName("phases") val phases: List<SchedulePhaseV3>
 )
 
 internal fun SchedulePhaseResponse.toSchedulePhase(): SchedulePhaseV3? {

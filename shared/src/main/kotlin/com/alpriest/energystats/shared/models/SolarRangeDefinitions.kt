@@ -1,9 +1,11 @@
 package com.alpriest.energystats.shared.models
 
+import com.google.gson.annotations.SerializedName
+
 data class SolarRangeDefinitions(
-    val threshold1: Double,
-    val threshold2: Double,
-    val threshold3: Double
+    @field:SerializedName("threshold1") val threshold1: Double,
+    @field:SerializedName("threshold2") val threshold2: Double,
+    @field:SerializedName("threshold3") val threshold3: Double
 ) {
     companion object {
         val defaults: SolarRangeDefinitions

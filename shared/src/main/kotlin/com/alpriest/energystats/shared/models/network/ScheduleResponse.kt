@@ -1,5 +1,7 @@
 package com.alpriest.energystats.shared.models.network
 
+import com.google.gson.annotations.SerializedName
+
 import com.alpriest.energystats.shared.network.ScheduleResponseSerializer
 import com.google.gson.JsonDeserializationContext
 import com.google.gson.JsonDeserializer
@@ -10,11 +12,11 @@ import com.google.gson.JsonElement
 
 @Serializable(with = ScheduleResponseSerializer::class)
 data class ScheduleResponse(
-    val enable: Int,
-    val groups: List<SchedulePhaseResponse>,
-    val workModes: List<String>,
-    val maxGroupCount: Int,
-    val properties: Map<String, SchedulePropertyDefinition>
+    @field:SerializedName("enable") val enable: Int,
+    @field:SerializedName("groups") val groups: List<SchedulePhaseResponse>,
+    @field:SerializedName("workModes") val workModes: List<String>,
+    @field:SerializedName("maxGroupCount") val maxGroupCount: Int,
+    @field:SerializedName("properties") val properties: Map<String, SchedulePropertyDefinition>
 ) {
     class Deserializer : JsonDeserializer<ScheduleResponse> {
         override fun deserialize(json: JsonElement, typeOfT: Type, context: JsonDeserializationContext): ScheduleResponse {
@@ -40,14 +42,14 @@ data class ScheduleResponse(
 
 @Serializable
 data class SchedulePropertyDefinition(
-    val enumList: List<String>?,
-    val precision: Double,
-    val range: SchedulePropertyDefinitionRange?,
-    val unit: String
+    @field:SerializedName("enumList") val enumList: List<String>?,
+    @field:SerializedName("precision") val precision: Double,
+    @field:SerializedName("range") val range: SchedulePropertyDefinitionRange?,
+    @field:SerializedName("unit") val unit: String
 )
 
 @Serializable
 data class SchedulePropertyDefinitionRange(
-    val max: Double,
-    val min: Double
+    @field:SerializedName("max") val max: Double,
+    @field:SerializedName("min") val min: Double
 )

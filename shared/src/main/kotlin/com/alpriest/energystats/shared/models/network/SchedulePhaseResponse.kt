@@ -1,5 +1,7 @@
 package com.alpriest.energystats.shared.models.network
 
+import com.google.gson.annotations.SerializedName
+
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
@@ -18,13 +20,13 @@ import kotlinx.serialization.json.jsonPrimitive
 
 @Serializable
 data class SchedulePhaseResponse(
-    val startHour: Int,
-    val startMinute: Int,
-    val endHour: Int,
-    val endMinute: Int,
-    val workMode: String,
+    @field:SerializedName("startHour") val startHour: Int,
+    @field:SerializedName("startMinute") val startMinute: Int,
+    @field:SerializedName("endHour") val endHour: Int,
+    @field:SerializedName("endMinute") val endMinute: Int,
+    @field:SerializedName("workMode") val workMode: String,
     @Serializable(with = NumericExtraParamMapSerializer::class)
-    val extraParam: Map<String, Double>?
+    @field:SerializedName("extraParam") val extraParam: Map<String, Double>?
 ) {
     fun extraParamValue(key: String, default: Int): Int {
         return extraParam?.get(key)?.toInt() ?: default

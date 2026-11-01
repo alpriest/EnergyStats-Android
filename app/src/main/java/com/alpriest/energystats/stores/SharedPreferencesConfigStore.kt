@@ -3,6 +3,7 @@ package com.alpriest.energystats.stores
 import com.alpriest.energystats.shared.models.EnergyPriceRate
 import android.content.SharedPreferences
 import androidx.core.content.edit
+import com.alpriest.energystats.shared.helpers.DeviceCacheSerializer
 import com.alpriest.energystats.shared.config.StoredConfig
 import com.alpriest.energystats.shared.models.BatteryData
 import com.alpriest.energystats.shared.models.BatteryTemperatureDisplayMode
@@ -318,14 +319,21 @@ class SharedPreferencesConfigStore(private val sharedPreferences: SharedPreferen
 
     override var devices: List<Device>
         get() {
-            val rawString = sharedPreferences.getString(SharedPreferenceDeviceKey.DEVICES.name, null)
-            return rawString?.let {
-                Gson().fromJson(it, object : TypeToken<List<Device>>() {}.type)
-            } ?: emptyList()
+            val key = SharedPreferenceDeviceKey.DEVICES.name
+            val rawString = sharedPreferences.getString(key, null) ?: return emptyList()
+            return try {
+                DeviceCacheSerializer.decode(rawString)
+            } catch (_: IllegalArgumentException) {
+                // Includes serialization failures from old obfuscated or malformed caches.
+                // An empty list leaves currentDevice unset so the home screen refetches it.
+                // Preserve credentials, selection and every unrelated setting.
+                sharedPreferences.edit { remove(key) }
+                emptyList()
+            }
         }
         set(value) {
             sharedPreferences.edit {
-                val jsonString = Gson().toJson(value)
+                val jsonString = DeviceCacheSerializer.encode(value)
                 putString(SharedPreferenceDeviceKey.DEVICES.name, jsonString)
             }
         }

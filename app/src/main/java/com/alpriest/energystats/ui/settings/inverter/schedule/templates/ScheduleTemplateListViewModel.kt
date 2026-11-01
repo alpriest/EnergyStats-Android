@@ -1,5 +1,7 @@
 package com.alpriest.energystats.ui.settings.inverter.schedule.templates
 
+import com.google.gson.annotations.SerializedName
+
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -149,6 +151,6 @@ class ScheduleTemplateListViewModel(
 }
 
 private data class ExportedTemplateList(
-    val version: Int,
-    val templates: List<ScheduleTemplateV3>
+    @field:SerializedName("version") val version: Int,
+    @field:SerializedName("templates") val templates: List<ScheduleTemplateV3>
 )

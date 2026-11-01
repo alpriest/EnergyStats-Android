@@ -1,5 +1,7 @@
 package com.alpriest.energystats.ui.summary
 
+import com.google.gson.annotations.SerializedName
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -30,14 +32,14 @@ import com.alpriest.energystats.ui.theme.EnergyStatsTheme
 import java.time.LocalDate
 
 data class SummaryDateRangeSerialised(
-    var automatic: Boolean,
-    var from: MonthYear?,
-    var to: MonthYear?
+    @field:SerializedName("automatic") var automatic: Boolean,
+    @field:SerializedName("from") var from: MonthYear?,
+    @field:SerializedName("to") var to: MonthYear?
 )
 
 data class MonthYear(
-    val month: Int,
-    val year: Int
+    @field:SerializedName("month") val month: Int,
+    @field:SerializedName("year") val year: Int
 )
 
 data class EditSummaryViewData(

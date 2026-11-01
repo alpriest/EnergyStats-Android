@@ -1,6 +1,8 @@
 package com.alpriest.energystats.shared.models
 
-data class ParameterGroup(val id: String, val title: String, val parameterNames: List<String>) {
+import com.google.gson.annotations.SerializedName
+
+data class ParameterGroup(@field:SerializedName("id") val id: String, @field:SerializedName("title") val title: String, @field:SerializedName("parameterNames") val parameterNames: List<String>) {
     companion object {
         val defaults: List<ParameterGroup>
             get() {

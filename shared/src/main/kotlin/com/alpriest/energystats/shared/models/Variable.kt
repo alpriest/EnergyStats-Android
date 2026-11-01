@@ -1,5 +1,7 @@
 package com.alpriest.energystats.shared.models
 
+import com.google.gson.annotations.SerializedName
+
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -9,9 +11,9 @@ import com.alpriest.energystats.shared.helpers.md5
 import kotlinx.coroutines.flow.StateFlow
 
 class Variable(
-    val name: String,
-    val variable: String,
-    val unit: String
+    @field:SerializedName("name") val name: String,
+    @field:SerializedName("variable") val variable: String,
+    @field:SerializedName("unit") val unit: String
 ) {
     @Composable
     fun colour(appSettings: StateFlow<AppSettings>): Color {

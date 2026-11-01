@@ -1,23 +1,25 @@
 package com.alpriest.energystats.shared.models
 
+import com.google.gson.annotations.SerializedName
+
 import com.alpriest.energystats.shared.models.network.OpenRealQueryResponse
 import com.alpriest.energystats.shared.models.network.currentValue
 import kotlin.math.abs
 
 data class PowerFlowStringsSettings(
-    val enabled: Boolean = false,
-    val pv1Name: String = "PV1",
-    val pv1Enabled: Boolean = false,
-    val pv2Name: String = "PV2",
-    val pv2Enabled: Boolean = false,
-    val pv3Name: String = "PV3",
-    val pv3Enabled: Boolean = false,
-    val pv4Name: String = "PV4",
-    val pv4Enabled: Boolean = false,
-    val pv5Name: String = "PV5",
-    val pv5Enabled: Boolean = false,
-    val pv6Name: String = "PV6",
-    val pv6Enabled: Boolean = false
+    @field:SerializedName("enabled") val enabled: Boolean = false,
+    @field:SerializedName("pv1Name") val pv1Name: String = "PV1",
+    @field:SerializedName("pv1Enabled") val pv1Enabled: Boolean = false,
+    @field:SerializedName("pv2Name") val pv2Name: String = "PV2",
+    @field:SerializedName("pv2Enabled") val pv2Enabled: Boolean = false,
+    @field:SerializedName("pv3Name") val pv3Name: String = "PV3",
+    @field:SerializedName("pv3Enabled") val pv3Enabled: Boolean = false,
+    @field:SerializedName("pv4Name") val pv4Name: String = "PV4",
+    @field:SerializedName("pv4Enabled") val pv4Enabled: Boolean = false,
+    @field:SerializedName("pv5Name") val pv5Name: String = "PV5",
+    @field:SerializedName("pv5Enabled") val pv5Enabled: Boolean = false,
+    @field:SerializedName("pv6Name") val pv6Name: String = "PV6",
+    @field:SerializedName("pv6Enabled") val pv6Enabled: Boolean = false
 ) {
     fun variableNames(): Set<String> {
         val variables: MutableSet<String> = mutableSetOf()
