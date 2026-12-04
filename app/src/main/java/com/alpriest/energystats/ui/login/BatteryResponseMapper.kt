@@ -16,10 +16,14 @@ enum class BatteryResponseMapper {
 
             var unitWh = 10.0
             residualData?.unit?.trim()?.let {
-                unitWh = when {
-                    it.endsWith("kWh") -> it.removeSuffix("kWh").trim().toDouble() * 1000.0
-                    it.endsWith("Wh") -> it.removeSuffix("Wh").trim().toDouble()
-                    else -> unitWh
+                when {
+                    it.endsWith("kWh") -> {
+                        unitWh = it.removeSuffix("kWh").trim().toDouble() * 1000.0
+                        if (residual < 100.0) {
+                            unitWh *= 100.0
+                        }
+                    }
+                    it.endsWith("Wh") -> unitWh = it.removeSuffix("Wh").trim().toDouble()
                 }
             }
 
