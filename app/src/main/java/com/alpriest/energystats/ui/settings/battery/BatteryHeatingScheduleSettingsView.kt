@@ -16,6 +16,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberRangeSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -175,28 +176,32 @@ class BatteryHeatingScheduleSettingsView(
         upperRange: ClosedFloatingPointRange<Float>,
         onUpdate: (Double, Double) -> Unit
     ) {
-        var sliderPosition by remember { mutableStateOf(lower.toFloat()..upper.toFloat()) }
         val range = lowerRange.start..upperRange.endInclusive
+        val sliderState = rememberRangeSliderState(
+            startValue = lower.toFloat(),
+            endValue = upper.toFloat(),
+            steps = 19,
+            trackRange = range
+        )
 
         SettingsColumn(
             header = stringResource(R.string.temperatures),
             footer = stringResource(R.string.minimum_and_maximum_temperature_ranges_are_controlled_by_your_inverter_firmware)
         ) {
             RangeSlider(
-                value = sliderPosition,
-                steps = 19,
-                valueRange = range,
+                state = sliderState,
                 onValueChange = { range ->
                     val lower = range.start.coerceIn(lowerRange)
                     val upper = range.endInclusive.coerceIn(upperRange)
-                    sliderPosition = lower..upper
+                    sliderState.startValue = lower
+                    sliderState.endValue = upper
                     onUpdate(lower.toDouble(), upper.toDouble())
                 },
                 startThumb = {
-                    SliderBubble(value = sliderPosition.start.roundToInt())
+                    SliderBubble(value = sliderState.startValue.roundToInt())
                 },
                 endThumb = {
-                    SliderBubble(value = sliderPosition.endInclusive.roundToInt())
+                    SliderBubble(value = sliderState.endValue.roundToInt())
                 },
             )
 

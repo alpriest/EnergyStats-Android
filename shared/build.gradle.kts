@@ -9,7 +9,9 @@ plugins {
 android {
     namespace = "com.alpriest.energystats.shared"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
 
     defaultConfig {
