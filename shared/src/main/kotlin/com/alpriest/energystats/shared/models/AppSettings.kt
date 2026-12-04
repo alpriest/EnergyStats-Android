@@ -7,6 +7,7 @@ import androidx.compose.ui.unit.sp
 import com.alpriest.energystats.shared.config.StoredConfig
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 
 class AppSettingsStore(initialValue: AppSettings) {
     private val _appSettingsStream: MutableStateFlow<AppSettings> = MutableStateFlow(initialValue)
@@ -14,8 +15,8 @@ class AppSettingsStore(initialValue: AppSettings) {
     val appSettingStream: StateFlow<AppSettings> = _appSettingsStream
     val currentValue: AppSettings get() = _appSettingsStream.value
 
-    fun update(appSettings: AppSettings) {
-        _appSettingsStream.value = appSettings
+    fun update(transform: (AppSettings) -> AppSettings) {
+        _appSettingsStream.update(transform)
     }
 }
 

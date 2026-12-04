@@ -1,6 +1,5 @@
 package com.alpriest.energystats.ui.login
 
-import com.alpriest.energystats.shared.models.EnergyPriceRate
 import com.alpriest.energystats.shared.config.ConfigManaging
 import com.alpriest.energystats.shared.models.AppSettings
 import com.alpriest.energystats.shared.models.AppSettingsStore
@@ -13,6 +12,7 @@ import com.alpriest.energystats.shared.models.Device
 import com.alpriest.energystats.shared.models.DeviceCapability
 import com.alpriest.energystats.shared.models.DisplayUnit
 import com.alpriest.energystats.shared.models.EarningsModel
+import com.alpriest.energystats.shared.models.EnergyPriceRate
 import com.alpriest.energystats.shared.models.InverterGeneration
 import com.alpriest.energystats.shared.models.ParameterGroup
 import com.alpriest.energystats.shared.models.PowerFlowStringsSettings
@@ -54,119 +54,146 @@ open class ConfigManager(var config: StoredConfigManaging, val networking: Netwo
         get() = appSettingsStream.value.detectedActiveTemplate
         set(value) {
             config.detectedActiveTemplate = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(detectedActiveTemplate = value)
+            }
         }
 
     override var showBatteryTimeEstimateOnWidget: Boolean
         get() = config.showBatteryTimeEstimateOnWidget
         set(value) {
             config.showBatteryTimeEstimateOnWidget = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var useTraditionalLoadFormula: Boolean
         get() = config.useTraditionalLoadFormula
         set(value) {
             config.useTraditionalLoadFormula = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var colorThemeMode: ColorThemeMode
         get() = config.colorTheme
         set(value) {
             config.colorTheme = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(colorTheme = value)
+            }
         }
 
     override var showGraphValueDescriptions: Boolean
         get() = config.showGraphValueDescriptions
         set(value) {
             config.showGraphValueDescriptions = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showGraphValueDescriptions = value)
+            }
         }
 
     override var shouldCombineCT2WithPVPower: Boolean
         get() = config.shouldCombineCT2WithPVPower
         set(value) {
             config.shouldCombineCT2WithPVPower = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(shouldCombineCT2WithPVPower = value)
+            }
         }
 
     override var shouldCombineCT2WithLoadsPower: Boolean
         get() = config.shouldCombineCT2WithLoadsPower
         set(value) {
             config.shouldCombineCT2WithLoadsPower = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(shouldCombineCT2WithLoadsPower = value)
+            }
         }
 
     override var currencyCode: String
         get() = config.currencyCode
         set(value) {
             config.currencyCode = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var currencySymbol: String
         get() = config.currencySymbol
         set(value) {
             config.currencySymbol = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(currencySymbol = value)
+            }
         }
 
     override var feedInPriceRates: List<EnergyPriceRate>
         get() = config.feedInPriceRates
         set(value) {
             config.feedInPriceRates = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            val updated = value.ifEmpty { config.feedInPriceRates }
+            appSettingsStore.update {
+                it.copy(feedInPriceRates = updated)
+            }
         }
 
     override var gridImportPriceRates: List<EnergyPriceRate>
         get() = config.gridImportPriceRates
         set(value) {
             config.gridImportPriceRates = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            val updated = value.ifEmpty { config.gridImportPriceRates }
+            appSettingsStore.update {
+                it.copy(gridImportPriceRates = updated)
+            }
         }
 
     override var decimalPlaces: Int
         get() = config.decimalPlaces
         set(value) {
             config.decimalPlaces = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(decimalPlaces = value)
+            }
         }
 
     override var showSunnyBackground: Boolean
         get() = config.showSunnyBackground
         set(value) {
             config.showSunnyBackground = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showSunnyBackground = value)
+            }
         }
 
     override var selfSufficiencyEstimateMode: SelfSufficiencyEstimateMode
         get() = config.selfSufficiencyEstimateMode
         set(value) {
             config.selfSufficiencyEstimateMode = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(selfSufficiencyEstimateMode = value)
+            }
         }
 
     override var showFinancialSummary: Boolean
         get() = config.showFinancialSummary
         set(value) {
             config.showFinancialSummary = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showFinancialSummary = value)
+            }
         }
 
     override var showBatteryEstimate: Boolean
         get() = config.showBatteryEstimate
         set(value) {
             config.showBatteryEstimate = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showBatteryEstimate = value)
+            }
         }
 
     override var displayUnit: DisplayUnit
         get() = config.displayUnit
         set(value) {
             config.displayUnit = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(displayUnit = value)
+            }
         }
 
     override var minSOC: Double
@@ -184,7 +211,6 @@ open class ConfigManager(var config: StoredConfigManaging, val networking: Netwo
                     }
                 }
             }
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var batteryCapacity: String
@@ -204,7 +230,6 @@ open class ConfigManager(var config: StoredConfigManaging, val networking: Netwo
             }
 
             devices = devices.map { it }
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override val batteryCapacityW: Int
@@ -229,42 +254,48 @@ open class ConfigManager(var config: StoredConfigManaging, val networking: Netwo
                 powerFlowStrings = demoTheme.powerFlowStrings
                 ct2DisplayMode = demoTheme.ct2DisplayMode
             }
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var useColouredFlowLines: Boolean
         get() = config.useColouredFlowLines
         set(value) {
             config.useColouredFlowLines = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(useColouredFlowLines = value)
+            }
         }
 
     override var refreshFrequency: RefreshFrequency
         get() = config.refreshFrequency
         set(value) {
             config.refreshFrequency = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var showBatteryTemperature: Boolean
         get() = config.showBatteryTemperature
         set(value) {
             config.showBatteryTemperature = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showBatteryTemperature = value)
+            }
         }
 
     override var showInverterTemperatures: Boolean
         get() = config.showInverterTemperatures
         set(value) {
             config.showInverterTemperatures = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showInverterTemperatures = value)
+            }
         }
 
     override var useLargeDisplay: Boolean
         get() = config.useLargeDisplay
         set(value) {
             config.useLargeDisplay = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(useLargeDisplay = value)
+            }
         }
 
     override fun logout(clearDisplaySettings: Boolean, clearDeviceSettings: Boolean) {
@@ -276,77 +307,98 @@ open class ConfigManager(var config: StoredConfigManaging, val networking: Netwo
             config.clearDeviceSettings()
         }
 
-        appSettingsStore.update(AppSettings.toAppSettings(config))
+        val settings = AppSettings.toAppSettings(config)
+        appSettingsStore.update { settings }
     }
 
     override var showUsableBatteryOnly: Boolean
         get() = config.showUsableBatteryOnly
         set(value) {
             config.showUsableBatteryOnly = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showUsableBatteryOnly = value)
+            }
         }
 
     override var showInverterIcon: Boolean
         get() = config.showInverterIcon
         set(value) {
             config.showInverterIcon = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showInverterIcon = value)
+            }
         }
 
     override var showHomeTotal: Boolean
         get() = config.showHomeTotal
         set(value) {
             config.showHomeTotal = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showHomeTotal = value)
+            }
         }
 
     override var shouldInvertCT2: Boolean
         get() = config.shouldInvertCT2
         set(value) {
             config.shouldInvertCT2 = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(shouldInvertCT2 = value)
+            }
         }
 
     override var showGridTotals: Boolean
         get() = config.showGridTotals
         set(value) {
             config.showGridTotals = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showGridTotals = value)
+            }
         }
 
     override var showInverterTypeNameOnPowerflow: Boolean
         get() = config.showInverterTypeNameOnPowerflow
         set(value) {
             config.showInverterTypeNameOnPowerflow = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showInverterTypeNameOnPowerflow = value)
+            }
         }
 
     override var showInverterStationNameOnPowerflow: Boolean
         get() = config.showInverterStationNameOnPowerflow
         set(value) {
             config.showInverterStationNameOnPowerflow = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showInverterStationNameOnPowerflow = value)
+            }
         }
 
     override var showLastUpdateTimestamp: Boolean
         get() = config.showLastUpdateTimestamp
         set(value) {
             config.showLastUpdateTimestamp = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showLastUpdateTimestamp = value)
+            }
         }
 
     override var solarRangeDefinitions: SolarRangeDefinitions
         get() = config.solarRangeDefinitions
         set(value) {
             config.solarRangeDefinitions = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(solarRangeDefinitions = value)
+            }
         }
 
     override var totalYieldModel: TotalYieldModel
         get() = config.totalYieldModel
         set(value) {
             config.totalYieldModel = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(totalYieldModel = value)
+            }
         }
 
     final override var devices: List<Device>
@@ -365,7 +417,6 @@ open class ConfigManager(var config: StoredConfigManaging, val networking: Netwo
         get() = config.selectedDeviceSN
         set(value) {
             config.selectedDeviceSN = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override fun select(device: Device) {
@@ -450,140 +501,151 @@ open class ConfigManager(var config: StoredConfigManaging, val networking: Netwo
         get() = config.selectedParameterGraphVariables
         set(value) {
             config.selectedParameterGraphVariables = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var parameterGroups: List<ParameterGroup>
         get() = config.parameterGroups
         set(value) {
             config.parameterGroups = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            val updated = value.ifEmpty { config.parameterGroups }
+            appSettingsStore.update {
+                it.copy(parameterGroups = updated)
+            }
         }
 
     override var solcastSettings: SolcastSettings
         get() = config.solcastSettings
         set(value) {
             config.solcastSettings = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(solcastSettings = value)
+            }
         }
 
     override var dataCeiling: DataCeiling
         get() = config.dataCeiling
         set(value) {
             config.dataCeiling = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(dataCeiling = value)
+            }
         }
 
     override var showFinancialSummaryOnFlowPage: Boolean
         get() = config.showFinancialSummaryOnFlowPage
         set(value) {
             config.showFinancialSummaryOnFlowPage = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showFinancialSummaryOnFlowPage = value)
+            }
         }
 
     override var separateParameterGraphsByUnit: Boolean
         get() = config.separateParameterGraphsByUnit
         set(value) {
             config.separateParameterGraphsByUnit = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(separateParameterGraphsByUnit = value)
+            }
         }
 
     override var showBatteryAsPercentage: Boolean
         get() = config.showBatterySOCAsPercentage
         set(value) {
             config.showBatterySOCAsPercentage = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showBatterySOCAsPercentage = value)
+            }
         }
 
     override var powerFlowStrings: PowerFlowStringsSettings
         get() = config.powerFlowStrings
         set(value) {
             config.powerFlowStrings = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(powerFlowStrings = value)
+            }
         }
 
     override var powerStationDetail: PowerStationDetail?
         get() = config.powerStationDetail
         set(value) {
             config.powerStationDetail = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var showSelfSufficiencyStatsGraphOverlay: Boolean
         get() = config.showSelfSufficiencyStatsGraphOverlay
         set(value) {
             config.showSelfSufficiencyStatsGraphOverlay = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var scheduleTemplates: List<ScheduleTemplateV3>
         get() = config.scheduleTemplates
         set(value) {
             config.scheduleTemplates = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var truncatedYAxisOnParameterGraphs: Boolean
         get() = config.truncatedYAxisOnParameterGraphs
         set(value) {
             config.truncatedYAxisOnParameterGraphs = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(truncatedYAxisOnParameterGraphs = value)
+            }
         }
 
     override var earningsModel: EarningsModel
         get() = config.earningsModel
         set(value) {
             config.earningsModel = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var summaryDateRange: SummaryDateRange
         get() = config.summaryDateRange
         set(value) {
             config.summaryDateRange = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var lastSolcastRefresh: LocalDateTime?
         get() = config.lastSolcastRefresh
         set(value) {
             config.lastSolcastRefresh = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var widgetTapAction: WidgetTapAction
         get() = config.widgetTapAction
         set(value) {
             config.widgetTapAction = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var batteryTemperatureDisplayMode: BatteryTemperatureDisplayMode
         get() = config.batteryTemperatureDisplayMode
         set(value) {
             config.batteryTemperatureDisplayMode = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var showInverterScheduleQuickLink: Boolean
         get() = config.showInverterScheduleQuickLink
         set(value) {
             config.showInverterScheduleQuickLink = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showInverterScheduleQuickLink = value)
+            }
         }
 
     override var fetchSolcastOnAppLaunch: Boolean
         get() = config.fetchSolcastOnAppLaunch
         set(value) {
             config.fetchSolcastOnAppLaunch = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var ct2DisplayMode: CT2DisplayMode
         get() = config.ct2DisplayMode
         set(value) {
             config.ct2DisplayMode = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(ct2DisplayMode = value)
+            }
         }
 
     override fun getDeviceSupports(capability: DeviceCapability, deviceSN: String): Boolean {
@@ -592,7 +654,8 @@ open class ConfigManager(var config: StoredConfigManaging, val networking: Netwo
 
     override fun resetDisplaySettings() {
         config.clearDisplaySettings()
-        appSettingsStore.update(AppSettings.toAppSettings(config))
+        val settings = AppSettings.toAppSettings(config)
+        appSettingsStore.update { settings }
         lastSettingsResetTime = LocalDateTime.now()
     }
 
@@ -600,77 +663,93 @@ open class ConfigManager(var config: StoredConfigManaging, val networking: Netwo
         get() = config.showStringTotalsAsPercentage
         set(value) {
             config.showStringTotalsAsPercentage = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showStringTotalsAsPercentage = value)
+            }
         }
 
     override var allowNegativeLoad: Boolean
         get() = config.allowNegativeLoad
         set(value) {
             config.allowNegativeLoad = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(allowNegativeLoad = value)
+            }
         }
 
     override var showInverterConsumption: Boolean
         get() = config.showInverterConsumption
         set(value) {
             config.showInverterConsumption = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showInverterConsumption = value)
+            }
         }
 
     override var showBatterySOCOnDailyStats: Boolean
         get() = config.showBatterySOCOnDailyStats
         set(value) {
             config.showBatterySOCOnDailyStats = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showBatterySOCOnDailyStats = value)
+            }
         }
 
     override var workModes: List<String>
         get() = config.workModes
         set(value) {
             config.workModes = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var showOutputEnergyOnStats: Boolean
         get() = config.showOutputEnergyOnStats
         set(value) {
             config.showOutputEnergyOnStats = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showOutputEnergyOnStats = value)
+            }
         }
 
     override var showEnergySourceUsageGraphOnStats: Boolean
         get() = config.showEnergySourceUsageGraphOnStats
         set(value) {
             config.showEnergySourceUsageGraphOnStats = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showEnergySourceUsageGraphOnStats = value)
+            }
         }
 
     override var isReadOnly: Boolean
         get() = config.isReadOnly
         set(value) {
             config.isReadOnly = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(isReadOnly = value)
+            }
         }
 
     override var readOnlyPasscode: String
         get() = config.readOnlyPasscode
         set(value) {
             config.readOnlyPasscode = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var statsTimeUsageGraphStyle: StatsTimeUsageGraphStyle
         get() = config.statsTimeUsageGraphStyle
         set(value) {
             config.statsTimeUsageGraphStyle = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(statsTimeUsageGraphStyle = value)
+            }
         }
 
     override var showBatteryMaxCurrentCharge: Boolean
         get() = config.showBatteryMaxCurrentCharge
         set(value) {
             config.showBatteryMaxCurrentCharge = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(showBatteryMaxCurrentCharge = value)
+            }
         }
 
     override var inverterGeneration: InverterGeneration
@@ -680,21 +759,19 @@ open class ConfigManager(var config: StoredConfigManaging, val networking: Netwo
         }
 
     override fun loginAsDemo() {
-        appSettingsStore.update(AppSettings.demo())
+        appSettingsStore.update { AppSettings.demo() }
     }
 
     override var showTodayPercentageSolarForecastAchieved: Boolean
         get() = config.showTodayPercentageSolarForecastAchieved
         set(value) {
             config.showTodayPercentageSolarForecastAchieved = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var useRollingSolarForecastTotalForToday: Boolean
         get() = config.useRollingSolarForecastTotalForToday
         set(value) {
             config.useRollingSolarForecastTotalForToday = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
         }
 
     override var installationPurchasePrice: Double
@@ -707,7 +784,9 @@ open class ConfigManager(var config: StoredConfigManaging, val networking: Netwo
         get() = config.deductInverterConsumptionFromGridAvoided
         set(value) {
             config.deductInverterConsumptionFromGridAvoided = value
-            appSettingsStore.update(AppSettings.toAppSettings(config))
+            appSettingsStore.update {
+                it.copy(deductInverterConsumptionFromGridAvoided = value)
+            }
         }
 
     init {
