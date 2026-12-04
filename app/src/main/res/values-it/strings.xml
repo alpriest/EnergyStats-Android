@@ -290,7 +290,7 @@
     <string name="enable_scheduler">Abilita pianificatore</string>
     <string name="edit_api_key">Modifica chiave API</string>
     <string name="api_key_step_1">Visita https://developer-eu.foxesscloud.com/</string>
-    <string name="api_key_step_2">Fai clic sul link di accesso in basso a sinistra</string>
+    <string name="api_key_step_2">Fai clic sul menu in alto a sinistra, quindi sul link di accesso in basso a sinistra</string>
     <string name="api_key_step_3">Accedi</string>
     <string name="api_key_step_4">Fai clic sul pulsante «Chiavi API»</string>
     <string name="api_key_step_5">Fai clic su «Genera chiave API»</string>

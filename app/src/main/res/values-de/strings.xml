@@ -289,7 +289,7 @@
     <string name="enable_scheduler">Zeitplaner aktivieren</string>
     <string name="edit_api_key">API-Schlüssel bearbeiten</string>
     <string name="api_key_step_1">Besuchen Sie https://developer-eu.foxesscloud.com/</string>
-    <string name="api_key_step_2">Klicken Sie unten links auf den Anmeldelink</string>
+    <string name="api_key_step_2">Klicken Sie auf das Menü oben links und dann auf den Anmeldelink unten links</string>
     <string name="api_key_step_3">Anmelden</string>
     <string name="api_key_step_4">Klicken Sie auf die Schaltfläche „API-Schlüssel“</string>
     <string name="api_key_step_5">Klicken Sie auf „API-Schlüssel generieren“</string>

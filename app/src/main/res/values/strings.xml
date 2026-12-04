@@ -291,7 +291,7 @@
     <string name="enable_scheduler">Enable Scheduler</string>
     <string name="edit_api_key">Edit API Key</string>
     <string name="api_key_step_1">Visit https://developer-eu.foxesscloud.com/</string>
-    <string name="api_key_step_2">Click the bottom left login link</string>
+    <string name="api_key_step_2">Click the top left menu, then the bottom left login link</string>
     <string name="api_key_step_3">Log in</string>
     <string name="api_key_step_4">Click on the API keys button</string>
     <string name="api_key_step_5">Click Generate API key</string>

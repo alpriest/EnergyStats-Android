@@ -290,7 +290,7 @@
     <string name="enable_scheduler">Włącz harmonogram</string>
     <string name="edit_api_key">Edytuj klucz API</string>
     <string name="api_key_step_1">Odwiedź stronę https://developer-eu.foxesscloud.com/</string>
-    <string name="api_key_step_2">Kliknij link logowania w lewym dolnym rogu</string>
+    <string name="api_key_step_2">Kliknij menu w lewym górnym rogu, a następnie link logowania w lewym dolnym rogu</string>
     <string name="api_key_step_3">Zaloguj się</string>
     <string name="api_key_step_4">Kliknij przycisk „Klucze API“</string>
     <string name="api_key_step_5">Kliknij „Wygeneruj klucz API“</string>

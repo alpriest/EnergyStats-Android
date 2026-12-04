@@ -289,7 +289,7 @@
     <string name="enable_scheduler">Habilitar programador</string>
     <string name="edit_api_key">Editar clave API</string>
     <string name="api_key_step_1">Visita https://developer-eu.foxesscloud.com/</string>
-    <string name="api_key_step_2">Pulsa el enlace de inicio de sesión situado abajo a la izquierda</string>
+    <string name="api_key_step_2">Pulsa el menú de la esquina superior izquierda y, a continuación, el enlace de inicio de sesión de la esquina inferior izquierda</string>
     <string name="api_key_step_3">Iniciar sesión</string>
     <string name="api_key_step_4">Pulsa el botón «Claves API»</string>
     <string name="api_key_step_5">Pulsa «Generar clave API»</string>
