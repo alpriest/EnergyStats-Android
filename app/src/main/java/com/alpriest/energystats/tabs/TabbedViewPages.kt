@@ -4,7 +4,7 @@ import android.app.Application
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.ui.platform.LocalContext
-import com.alpriest.energystats.ui.flow.PowerFlowTabView
+import com.alpriest.energystats.ui.flow.LatestDataTabView
 import com.alpriest.energystats.ui.paramsgraph.NavigableParametersGraphTabView
 import com.alpriest.energystats.ui.settings.NavigableSettingsView
 import com.alpriest.energystats.ui.statsgraph.NavigableStatsGraphTabView
@@ -17,7 +17,7 @@ fun TabbedViewPages(page: Int, dependencies: TabbedViewDependencies, topBarSetti
     val application = context.applicationContext as Application
 
     when (page) {
-        0 -> PowerFlowTabView(
+        0 -> LatestDataTabView(
             application,
             topBarSettings,
             dependencies.network,

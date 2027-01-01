@@ -52,15 +52,11 @@ import com.alpriest.energystats.services.trackScreenView
 import com.alpriest.energystats.shared.R
 import com.alpriest.energystats.shared.config.ConfigManaging
 import com.alpriest.energystats.shared.models.AppSettings
-import com.alpriest.energystats.shared.models.BatteryViewModel
 import com.alpriest.energystats.shared.models.ColorThemeMode
-import com.alpriest.energystats.shared.models.Device
 import com.alpriest.energystats.shared.models.LoadState
-import com.alpriest.energystats.shared.models.StringPower
 import com.alpriest.energystats.shared.models.demo
 import com.alpriest.energystats.shared.network.DemoNetworking
 import com.alpriest.energystats.shared.network.Networking
-import com.alpriest.energystats.shared.services.CurrentValues
 import com.alpriest.energystats.shared.ui.Sunny
 import com.alpriest.energystats.stores.WidgetDataSharer
 import com.alpriest.energystats.stores.WidgetDataSharing
@@ -74,7 +70,6 @@ import com.alpriest.energystats.ui.login.UserManaging
 import com.alpriest.energystats.ui.settings.inverter.schedule.PopupScheduleSummaryView
 import com.alpriest.energystats.ui.settings.inverter.schedule.templates.TemplateStore
 import com.alpriest.energystats.ui.settings.inverter.schedule.templates.TemplateStoring
-import com.alpriest.energystats.ui.settings.solcast.SolcastCache
 import com.alpriest.energystats.ui.settings.solcast.SolcastCaching
 import com.alpriest.energystats.ui.summary.DemoSolarForecasting
 import com.alpriest.energystats.ui.theme.EnergyStatsTheme
@@ -82,7 +77,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-class PowerFlowTabViewModelFactory(
+class LatestDataTabViewModelFactory(
     private val application: Application,
     private val network: Networking,
     private val configManager: ConfigManaging,
@@ -107,7 +102,7 @@ fun Modifier.conditional(condition: Boolean, modifier: @Composable Modifier.() -
     }
 }
 
-class PowerFlowTabView(
+class LatestDataTabView(
     private val application: Application,
     private val topBarSettings: MutableState<TopBarSettings>,
     private val network: Networking,
@@ -135,7 +130,7 @@ class PowerFlowTabView(
     @Composable
     fun Content(
         viewModel: PowerFlowTabViewModel = viewModel(
-            factory = PowerFlowTabViewModelFactory(application, network, configManager, this.appSettingsStream, widgetDataSharer, bannerAlertManager, apiKeyProvider, solarForecastProvider)
+            factory = LatestDataTabViewModelFactory(application, network, configManager, this.appSettingsStream, widgetDataSharer, bannerAlertManager, apiKeyProvider, solarForecastProvider)
         ),
         appSettingsStream: StateFlow<AppSettings>
     ) {
@@ -165,7 +160,7 @@ class PowerFlowTabView(
         ) {
             when (uiState) {
                 is PowerFlowLoadState.Active -> LoadingView(stringResource(R.string.loading), stringResource(R.string.still_loading))
-                is PowerFlowLoadState.Loaded -> LoadedView(
+                is PowerFlowLoadState.Loaded -> LoadedLatestDataAsFlowView(
                     viewModel,
                     configManager,
                     uiState.viewModel,
@@ -190,7 +185,7 @@ class PowerFlowTabView(
 }
 
 @Composable
-fun LoadedView(
+fun LoadedLatestDataAsFlowView(
     viewModel: PowerFlowTabViewModel,
     configManager: ConfigManaging,
     loadedPowerFlowViewModel: LoadedPowerFlowViewModel,
@@ -256,7 +251,7 @@ fun LoadedView(
 
 @Preview(showBackground = true, heightDp = 700)
 @Composable
-fun PowerFlowTabViewPreview() {
+fun PowerFlowTabLatestDataAsFlowViewPreview() {
     val context = LocalContext.current
     val application = context.applicationContext as Application
     val powerFlowTabViewModel = PowerFlowTabViewModel(
@@ -272,7 +267,7 @@ fun PowerFlowTabViewPreview() {
     val appSettingsStream = MutableStateFlow(AppSettings.demo())
 
     EnergyStatsTheme(colorThemeMode = ColorThemeMode.Light) {
-        LoadedView(
+        LoadedLatestDataAsFlowView(
             viewModel = powerFlowTabViewModel,
             FakeConfigManager(),
             previewLoadedPowerFlowViewModel,
