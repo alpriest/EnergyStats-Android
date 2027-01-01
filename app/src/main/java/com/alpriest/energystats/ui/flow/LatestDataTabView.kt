@@ -2,34 +2,19 @@
 
 package com.alpriest.energystats.ui.flow
 
+import android.annotation.SuppressLint
 import android.app.Application
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.TopEnd
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -41,7 +26,6 @@ import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -62,12 +46,10 @@ import com.alpriest.energystats.stores.WidgetDataSharer
 import com.alpriest.energystats.stores.WidgetDataSharing
 import com.alpriest.energystats.tabs.TopBarSettings
 import com.alpriest.energystats.ui.LoadingView
-import com.alpriest.energystats.ui.flow.home.LoadedPowerFlowView
 import com.alpriest.energystats.ui.flow.home.LoadedPowerFlowViewModel
 import com.alpriest.energystats.ui.flow.home.previewLoadedPowerFlowViewModel
 import com.alpriest.energystats.ui.helpers.ErrorView
 import com.alpriest.energystats.ui.login.UserManaging
-import com.alpriest.energystats.ui.settings.inverter.schedule.PopupScheduleSummaryView
 import com.alpriest.energystats.ui.settings.inverter.schedule.templates.TemplateStore
 import com.alpriest.energystats.ui.settings.inverter.schedule.templates.TemplateStoring
 import com.alpriest.energystats.ui.settings.solcast.SolcastCaching
@@ -130,7 +112,16 @@ class LatestDataTabView(
     @Composable
     fun Content(
         viewModel: PowerFlowTabViewModel = viewModel(
-            factory = LatestDataTabViewModelFactory(application, network, configManager, this.appSettingsStream, widgetDataSharer, bannerAlertManager, apiKeyProvider, solarForecastProvider)
+            factory = LatestDataTabViewModelFactory(
+                application,
+                network,
+                configManager,
+                this.appSettingsStream,
+                widgetDataSharer,
+                bannerAlertManager,
+                apiKeyProvider,
+                solarForecastProvider
+            )
         ),
         appSettingsStream: StateFlow<AppSettings>
     ) {
@@ -160,15 +151,17 @@ class LatestDataTabView(
         ) {
             when (uiState) {
                 is PowerFlowLoadState.Active -> LoadingView(stringResource(R.string.loading), stringResource(R.string.still_loading))
-                is PowerFlowLoadState.Loaded -> LoadedLatestDataAsFlowView(
-                    viewModel,
-                    configManager,
-                    uiState.viewModel,
-                    appSettingsStream,
-                    network,
-                    userManager,
-                    templateStore
-                )
+                is PowerFlowLoadState.Loaded ->
+                    // Switch here
+                    LoadedLatestDataAsListView(
+                        viewModel,
+                        configManager,
+                        uiState.viewModel,
+                        appSettingsStream,
+                        network,
+                        userManager,
+                        templateStore
+                    )
 
                 is PowerFlowLoadState.Error -> ErrorView(
                     uiState.ex,
@@ -184,71 +177,7 @@ class LatestDataTabView(
     }
 }
 
-@Composable
-fun LoadedLatestDataAsFlowView(
-    viewModel: PowerFlowTabViewModel,
-    configManager: ConfigManaging,
-    loadedPowerFlowViewModel: LoadedPowerFlowViewModel,
-    appSettingsStream: StateFlow<AppSettings>,
-    network: Networking,
-    userManager: UserManaging,
-    templateStore: TemplateStoring
-) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var showBottomSheet by remember { mutableStateOf(false) }
-    val appSettings = appSettingsStream.collectAsState().value
-
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(12.dp)
-    ) {
-        Box {
-            if (appSettings.showInverterScheduleQuickLink) {
-                Column(
-                    modifier = Modifier.align(TopEnd)
-                ) {
-                    Icon(
-                        Icons.Default.CalendarMonth,
-                        contentDescription = "Inverter schedule",
-                        modifier = Modifier
-                            .clickable {
-                                showBottomSheet = true
-                            }
-                            .align(Alignment.End)
-                    )
-
-                    appSettings.detectedActiveTemplate?.let {
-                        Text(it)
-                    }
-                }
-            }
-
-            LoadedPowerFlowView(
-                configManager = configManager,
-                powerFlowViewModel = viewModel,
-                loadedPowerFlowViewModel = loadedPowerFlowViewModel,
-                appSettingsStream = appSettingsStream
-            )
-
-            if (showBottomSheet) {
-                ModalBottomSheet(
-                    onDismissRequest = {
-                        showBottomSheet = false
-                    },
-                    sheetState = sheetState,
-                    contentWindowInsets = { WindowInsets.safeDrawing }
-                ) {
-                    Column(modifier = Modifier.fillMaxHeight()) {
-                        PopupScheduleSummaryView(configManager, userManager, network, templateStore).Content()
-                    }
-                }
-            }
-        }
-    }
-}
-
+@SuppressLint("ViewModelConstructorInComposable")
 @Preview(showBackground = true, heightDp = 700)
 @Composable
 fun PowerFlowTabLatestDataAsFlowViewPreview() {

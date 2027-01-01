@@ -1,6 +1,5 @@
 package com.alpriest.energystats.preview
 
-import com.alpriest.energystats.shared.models.EnergyPriceRate
 import com.alpriest.energystats.shared.config.StoredConfig
 import com.alpriest.energystats.shared.models.BatteryData
 import com.alpriest.energystats.shared.models.BatteryTemperatureDisplayMode
@@ -10,11 +9,13 @@ import com.alpriest.energystats.shared.models.DataCeiling
 import com.alpriest.energystats.shared.models.Device
 import com.alpriest.energystats.shared.models.DisplayUnit
 import com.alpriest.energystats.shared.models.EarningsModel
+import com.alpriest.energystats.shared.models.EnergyPriceRate
 import com.alpriest.energystats.shared.models.GenerationViewData
 import com.alpriest.energystats.shared.models.InverterGeneration
 import com.alpriest.energystats.shared.models.ParameterGroup
 import com.alpriest.energystats.shared.models.PowerFlowStringsSettings
 import com.alpriest.energystats.shared.models.PowerStationDetail
+import com.alpriest.energystats.shared.models.PowerTabStyle
 import com.alpriest.energystats.shared.models.RefreshFrequency
 import com.alpriest.energystats.shared.models.ScheduleTemplateV3
 import com.alpriest.energystats.shared.models.SelfSufficiencyEstimateMode
@@ -114,5 +115,6 @@ class FakeStoredConfigStore(
     override var showTodayPercentageSolarForecastAchieved: Boolean = true,
     override var useRollingSolarForecastTotalForToday: Boolean = true,
     override var installationPurchasePrice: Double = 0.0,
-    override var deductInverterConsumptionFromGridAvoided: Boolean = true
+    override var deductInverterConsumptionFromGridAvoided: Boolean = true,
+    override var powerTabStyle: PowerTabStyle = PowerTabStyle.Flow
 ) : StoredConfig

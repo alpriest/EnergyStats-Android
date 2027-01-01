@@ -1,10 +1,9 @@
 package com.alpriest.energystats.stores
 
-import com.alpriest.energystats.shared.models.EnergyPriceRate
 import android.content.SharedPreferences
 import androidx.core.content.edit
-import com.alpriest.energystats.shared.helpers.DeviceCacheSerializer
 import com.alpriest.energystats.shared.config.StoredConfig
+import com.alpriest.energystats.shared.helpers.DeviceCacheSerializer
 import com.alpriest.energystats.shared.models.BatteryData
 import com.alpriest.energystats.shared.models.BatteryTemperatureDisplayMode
 import com.alpriest.energystats.shared.models.CT2DisplayMode
@@ -13,11 +12,13 @@ import com.alpriest.energystats.shared.models.DataCeiling
 import com.alpriest.energystats.shared.models.Device
 import com.alpriest.energystats.shared.models.DisplayUnit
 import com.alpriest.energystats.shared.models.EarningsModel
+import com.alpriest.energystats.shared.models.EnergyPriceRate
 import com.alpriest.energystats.shared.models.GenerationViewData
 import com.alpriest.energystats.shared.models.InverterGeneration
 import com.alpriest.energystats.shared.models.ParameterGroup
 import com.alpriest.energystats.shared.models.PowerFlowStringsSettings
 import com.alpriest.energystats.shared.models.PowerStationDetail
+import com.alpriest.energystats.shared.models.PowerTabStyle
 import com.alpriest.energystats.shared.models.RefreshFrequency
 import com.alpriest.energystats.shared.models.SchedulePhaseV3
 import com.alpriest.energystats.shared.models.ScheduleTemplateV1
@@ -130,7 +131,8 @@ class SharedPreferencesConfigStore(private val sharedPreferences: SharedPreferen
         SHOW_TODAY_PERCENTAGE_SOLAR_FORECAST_ACHIEVED,
         USE_ROLLING_SOLAR_FORECAST_TOTAL_FOR_TODAY,
         INSTALLATION_PURCHASE_PRICE,
-        DEDUCT_INVERTER_CONSUMPTION_FROM_GRID_AVOIDED
+        DEDUCT_INVERTER_CONSUMPTION_FROM_GRID_AVOIDED,
+        POWER_TAB_STYLE
     }
 
     // Local in-memory only
@@ -962,6 +964,17 @@ class SharedPreferencesConfigStore(private val sharedPreferences: SharedPreferen
         set(value) {
             sharedPreferences.edit {
                 putBoolean(SharedPreferenceDisplayKey.DEDUCT_INVERTER_CONSUMPTION_FROM_GRID_AVOIDED.name, value)
+            }
+        }
+
+    override var powerTabStyle: PowerTabStyle
+        get() {
+            val value = sharedPreferences.getInt(SharedPreferenceDisplayKey.POWER_TAB_STYLE.name, PowerTabStyle.Flow.value)
+            return PowerTabStyle.fromInt(value)
+        }
+        set(value) {
+            sharedPreferences.edit {
+                putInt(SharedPreferenceDisplayKey.POWER_TAB_STYLE.name, value.value)
             }
         }
 }

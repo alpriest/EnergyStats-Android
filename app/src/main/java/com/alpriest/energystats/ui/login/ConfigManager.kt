@@ -17,6 +17,7 @@ import com.alpriest.energystats.shared.models.InverterGeneration
 import com.alpriest.energystats.shared.models.ParameterGroup
 import com.alpriest.energystats.shared.models.PowerFlowStringsSettings
 import com.alpriest.energystats.shared.models.PowerStationDetail
+import com.alpriest.energystats.shared.models.PowerTabStyle
 import com.alpriest.energystats.shared.models.RefreshFrequency
 import com.alpriest.energystats.shared.models.ScheduleTemplateV3
 import com.alpriest.energystats.shared.models.SelfSufficiencyEstimateMode
@@ -786,6 +787,15 @@ open class ConfigManager(var config: StoredConfigManaging, val networking: Netwo
             config.deductInverterConsumptionFromGridAvoided = value
             appSettingsStore.update {
                 it.copy(deductInverterConsumptionFromGridAvoided = value)
+            }
+        }
+
+    override var powerTabStyle: PowerTabStyle
+        get() = config.powerTabStyle
+        set(value) {
+            config.powerTabStyle = value
+            appSettingsStore.update {
+                it.copy(powerTabStyle = value)
             }
         }
 

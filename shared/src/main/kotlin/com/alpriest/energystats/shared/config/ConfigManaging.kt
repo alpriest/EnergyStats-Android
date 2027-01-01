@@ -1,6 +1,5 @@
 package com.alpriest.energystats.shared.config
 
-import com.alpriest.energystats.shared.models.EnergyPriceRate
 import com.alpriest.energystats.shared.models.AppSettings
 import com.alpriest.energystats.shared.models.BatteryTemperatureDisplayMode
 import com.alpriest.energystats.shared.models.CT2DisplayMode
@@ -10,9 +9,11 @@ import com.alpriest.energystats.shared.models.Device
 import com.alpriest.energystats.shared.models.DeviceCapability
 import com.alpriest.energystats.shared.models.DisplayUnit
 import com.alpriest.energystats.shared.models.EarningsModel
+import com.alpriest.energystats.shared.models.EnergyPriceRate
 import com.alpriest.energystats.shared.models.InverterGeneration
 import com.alpriest.energystats.shared.models.ParameterGroup
 import com.alpriest.energystats.shared.models.PowerStationDetail
+import com.alpriest.energystats.shared.models.PowerTabStyle
 import com.alpriest.energystats.shared.models.RefreshFrequency
 import com.alpriest.energystats.shared.models.ScheduleTemplateV3
 import com.alpriest.energystats.shared.models.SelfSufficiencyEstimateMode
@@ -109,6 +110,7 @@ interface ConfigManaging: ScheduleTemplateConfigManager, CurrentStatusCalculator
     var useRollingSolarForecastTotalForToday: Boolean
     var installationPurchasePrice: Double
     var deductInverterConsumptionFromGridAvoided: Boolean
+    var powerTabStyle: PowerTabStyle
 }
 
 interface ScheduleTemplateConfigManager {

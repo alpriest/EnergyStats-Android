@@ -68,7 +68,8 @@ data class AppSettings(
     val statsTimeUsageGraphStyle: StatsTimeUsageGraphStyle,
     val showEnergySourceUsageGraphOnStats: Boolean,
     val showBatteryMaxCurrentCharge: Boolean,
-    val deductInverterConsumptionFromGridAvoided: Boolean
+    val deductInverterConsumptionFromGridAvoided: Boolean,
+    val powerTabStyle: PowerTabStyle
 ) {
     fun fontSize(): TextUnit {
         return when (useLargeDisplay) {
@@ -143,6 +144,7 @@ fun AppSettings.Companion.demo(
     isReadOnly: Boolean = false,
     showBatteryMaxCurrentCharge: Boolean = false,
     deductInverterConsumptionFromGridAvoided: Boolean = true,
+    powerTabStyle: PowerTabStyle = PowerTabStyle.Flow
 ): AppSettings {
     return AppSettings(
         useLargeDisplay = useLargeDisplay,
@@ -190,7 +192,8 @@ fun AppSettings.Companion.demo(
         statsTimeUsageGraphStyle = StatsTimeUsageGraphStyle.Line,
         showEnergySourceUsageGraphOnStats = false,
         showBatteryMaxCurrentCharge = showBatteryMaxCurrentCharge,
-        deductInverterConsumptionFromGridAvoided = deductInverterConsumptionFromGridAvoided
+        deductInverterConsumptionFromGridAvoided = deductInverterConsumptionFromGridAvoided,
+        powerTabStyle = powerTabStyle
     )
 }
 
@@ -243,6 +246,7 @@ fun AppSettings.Companion.toAppSettings(config: StoredConfig): AppSettings {
         statsTimeUsageGraphStyle = config.statsTimeUsageGraphStyle,
         showEnergySourceUsageGraphOnStats = config.showEnergySourceUsageGraphOnStats,
         showBatteryMaxCurrentCharge = config.showBatteryMaxCurrentCharge,
-        deductInverterConsumptionFromGridAvoided = config.deductInverterConsumptionFromGridAvoided
+        deductInverterConsumptionFromGridAvoided = config.deductInverterConsumptionFromGridAvoided,
+        powerTabStyle = config.powerTabStyle
     )
 }

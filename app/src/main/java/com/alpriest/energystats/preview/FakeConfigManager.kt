@@ -1,6 +1,5 @@
 package com.alpriest.energystats.preview
 
-import com.alpriest.energystats.shared.models.EnergyPriceRate
 import com.alpriest.energystats.shared.config.ConfigManaging
 import com.alpriest.energystats.shared.models.AppSettings
 import com.alpriest.energystats.shared.models.Battery
@@ -12,10 +11,12 @@ import com.alpriest.energystats.shared.models.Device
 import com.alpriest.energystats.shared.models.DeviceCapability
 import com.alpriest.energystats.shared.models.DisplayUnit
 import com.alpriest.energystats.shared.models.EarningsModel
+import com.alpriest.energystats.shared.models.EnergyPriceRate
 import com.alpriest.energystats.shared.models.InverterGeneration
 import com.alpriest.energystats.shared.models.ParameterGroup
 import com.alpriest.energystats.shared.models.PowerFlowStringsSettings
 import com.alpriest.energystats.shared.models.PowerStationDetail
+import com.alpriest.energystats.shared.models.PowerTabStyle
 import com.alpriest.energystats.shared.models.RefreshFrequency
 import com.alpriest.energystats.shared.models.ScheduleTemplateV3
 import com.alpriest.energystats.shared.models.SelfSufficiencyEstimateMode
@@ -112,6 +113,7 @@ class FakeConfigManager : ConfigManaging {
     override var useRollingSolarForecastTotalForToday: Boolean = true
     override var installationPurchasePrice: Double = 0.0
     override var deductInverterConsumptionFromGridAvoided: Boolean = true
+    override var powerTabStyle: PowerTabStyle = PowerTabStyle.Flow
 
     override var devices: List<Device> = listOf(
         Device(

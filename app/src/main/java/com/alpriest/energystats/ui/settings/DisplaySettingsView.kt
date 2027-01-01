@@ -1,12 +1,19 @@
 package com.alpriest.energystats.ui.settings
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme.colorScheme
+import androidx.compose.material3.MaterialTheme.typography
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -80,6 +87,23 @@ fun DisplaySettingsView(configManager: ConfigManaging, modifier: Modifier = Modi
             state = showSunnyBackgroundState,
             onUpdate = { configManager.showSunnyBackground = it }
         )
+        HorizontalDivider()
+
+        InlineSettingsNavButton(
+            "Power tab style",
+            disclosureIcon = null,
+            disclosureView = {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "Flow",
+                        color = colorScheme.onSecondary,
+                        style = typography.bodyLarge
+                    )
+                    Icon(imageVector = Icons.Default.ChevronRight, null, tint = colorScheme.onSecondary)
+                }
+            }) {
+            navController.navigate(SettingsScreen.PowerTabStyle.name)
+        }
         HorizontalDivider()
 
         SettingsSegmentedControl(

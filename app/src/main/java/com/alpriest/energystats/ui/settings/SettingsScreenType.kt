@@ -30,5 +30,6 @@ enum class SettingsScreen {
     FactoryResetAppSettings,
     ConfigureWorkMode,
     Contact,
-    ReadOnlyModeSettings
+    ReadOnlyModeSettings,
+    PowerTabStyle
 }
