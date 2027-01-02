@@ -18,6 +18,7 @@ import com.alpriest.energystats.shared.models.ParameterGroup
 import com.alpriest.energystats.shared.models.PowerFlowStringsSettings
 import com.alpriest.energystats.shared.models.PowerStationDetail
 import com.alpriest.energystats.shared.models.PowerTabStyle
+import com.alpriest.energystats.shared.models.SelectablePowerTabItem
 import com.alpriest.energystats.shared.models.RefreshFrequency
 import com.alpriest.energystats.shared.models.ScheduleTemplateV3
 import com.alpriest.energystats.shared.models.SelfSufficiencyEstimateMode
@@ -796,6 +797,24 @@ open class ConfigManager(var config: StoredConfigManaging, val networking: Netwo
             config.powerTabStyle = value
             appSettingsStore.update {
                 it.copy(powerTabStyle = value)
+            }
+        }
+
+    override var powerTabFontSize: Int
+        get() = config.powerTabFontSize
+        set(value) {
+            config.powerTabFontSize = value
+            appSettingsStore.update {
+                it.copy(powerTabFontSize = value)
+            }
+        }
+
+    override var powerTabItems: List<SelectablePowerTabItem>
+        get() = config.powerTabItems
+        set(value) {
+            config.powerTabItems = value
+            appSettingsStore.update {
+                it.copy(powerTabItems = value)
             }
         }
 

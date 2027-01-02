@@ -16,6 +16,7 @@ import com.alpriest.energystats.shared.models.ParameterGroup
 import com.alpriest.energystats.shared.models.PowerFlowStringsSettings
 import com.alpriest.energystats.shared.models.PowerStationDetail
 import com.alpriest.energystats.shared.models.PowerTabStyle
+import com.alpriest.energystats.shared.models.SelectablePowerTabItem
 import com.alpriest.energystats.shared.models.RefreshFrequency
 import com.alpriest.energystats.shared.models.ScheduleTemplateV3
 import com.alpriest.energystats.shared.models.SelfSufficiencyEstimateMode
@@ -116,5 +117,7 @@ class FakeStoredConfigStore(
     override var useRollingSolarForecastTotalForToday: Boolean = true,
     override var installationPurchasePrice: Double = 0.0,
     override var deductInverterConsumptionFromGridAvoided: Boolean = true,
-    override var powerTabStyle: PowerTabStyle = PowerTabStyle.Flow
+    override var powerTabStyle: PowerTabStyle = PowerTabStyle.Flow,
+    override var powerTabFontSize: Int = 28,
+    override var powerTabItems: List<SelectablePowerTabItem> = SelectablePowerTabItem.defaults
 ) : StoredConfig

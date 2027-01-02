@@ -23,21 +23,55 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.alpriest.energystats.preview.FakeConfigManager
+import com.alpriest.energystats.preview.FakeUserManager
 import com.alpriest.energystats.shared.config.ConfigManaging
 import com.alpriest.energystats.shared.models.AppSettings
+import com.alpriest.energystats.shared.models.ColorThemeMode
+import com.alpriest.energystats.shared.models.demo
+import com.alpriest.energystats.shared.network.DemoNetworking
 import com.alpriest.energystats.shared.network.Networking
 import com.alpriest.energystats.ui.flow.home.LoadedPowerFlowView
 import com.alpriest.energystats.ui.flow.home.LoadedPowerFlowViewModel
+import com.alpriest.energystats.ui.flow.home.previewLoadedPowerFlowViewModel
+import com.alpriest.energystats.ui.flow.powerflowstate.PendingUpdateMessageState
+import com.alpriest.energystats.ui.flow.powerflowstate.UiUpdateMessageState
 import com.alpriest.energystats.ui.login.UserManaging
 import com.alpriest.energystats.ui.settings.inverter.schedule.PopupScheduleSummaryView
+import com.alpriest.energystats.ui.settings.inverter.schedule.templates.TemplateStore
 import com.alpriest.energystats.ui.settings.inverter.schedule.templates.TemplateStoring
+import com.alpriest.energystats.ui.theme.EnergyStatsTheme
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import java.time.LocalDateTime
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoadedLatestDataAsFlowView(
     viewModel: PowerFlowTabViewModel,
+    configManager: ConfigManaging,
+    loadedPowerFlowViewModel: LoadedPowerFlowViewModel,
+    appSettingsStream: StateFlow<AppSettings>,
+    network: Networking,
+    userManager: UserManaging,
+    templateStore: TemplateStoring
+) {
+    LoadedLatestDataAsFlowView(
+        updateMessageStream = viewModel.updateMessage,
+        configManager = configManager,
+        loadedPowerFlowViewModel = loadedPowerFlowViewModel,
+        appSettingsStream = appSettingsStream,
+        network = network,
+        userManager = userManager,
+        templateStore = templateStore
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun LoadedLatestDataAsFlowView(
+    updateMessageStream: StateFlow<UiUpdateMessageState>,
     configManager: ConfigManaging,
     loadedPowerFlowViewModel: LoadedPowerFlowViewModel,
     appSettingsStream: StateFlow<AppSettings>,
@@ -78,7 +112,7 @@ fun LoadedLatestDataAsFlowView(
 
             LoadedPowerFlowView(
                 configManager = configManager,
-                powerFlowViewModel = viewModel,
+                updateMessageStream = updateMessageStream,
                 loadedPowerFlowViewModel = loadedPowerFlowViewModel,
                 appSettingsStream = appSettingsStream
             )
@@ -97,5 +131,26 @@ fun LoadedLatestDataAsFlowView(
                 }
             }
         }
+    }
+}
+
+@Preview(showBackground = true, heightDp = 700)
+@Composable
+fun LoadedLatestDataAsFlowViewPreview() {
+    val configManager = remember { FakeConfigManager() }
+    val updateMessageStream = remember {
+        MutableStateFlow(UiUpdateMessageState(PendingUpdateMessageState(30, LocalDateTime.now())))
+    }
+
+    EnergyStatsTheme(colorThemeMode = ColorThemeMode.Light) {
+        LoadedLatestDataAsFlowView(
+            updateMessageStream = updateMessageStream,
+            configManager = configManager,
+            loadedPowerFlowViewModel = previewLoadedPowerFlowViewModel,
+            appSettingsStream = remember { MutableStateFlow(AppSettings.demo()) },
+            network = remember { DemoNetworking() },
+            userManager = remember { FakeUserManager() },
+            templateStore = remember { TemplateStore(configManager) }
+        )
     }
 }

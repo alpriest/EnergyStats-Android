@@ -37,26 +37,11 @@ import com.alpriest.energystats.shared.models.PowerTabStyle
 import com.alpriest.energystats.ui.helpers.SegmentedControl
 import com.alpriest.energystats.ui.theme.EnergyStatsTheme
 
-private val defaultPowerTabItems = listOf(
-    "Current solar",
-    "Current grid",
-    "Current CT2",
-    "Current home",
-    "Current battery",
-    "Current battery time estimate",
-    "Current battery SoC",
-    "Total solar",
-    "Total grid in",
-    "Total grid out",
-    "Total home"
-)
-
 @Composable
 fun PowerTabStyleSettingsView(configManager: ConfigManaging) {
     var style by remember { mutableStateOf(configManager.powerTabStyle) }
-    var orderedItems by remember { mutableStateOf(defaultPowerTabItems) }
-    var selectedItems by remember { mutableStateOf(defaultPowerTabItems.toSet()) }
-    var fontSize by remember { mutableIntStateOf(28) }
+    var orderedItems by remember { mutableStateOf(configManager.powerTabItems) }
+    var fontSize by remember { mutableIntStateOf(configManager.powerTabFontSize) }
     val context = LocalContext.current
 
     fun moveItem(from: Int, to: Int) {
@@ -64,6 +49,7 @@ fun PowerTabStyleSettingsView(configManager: ConfigManaging) {
             orderedItems = orderedItems.toMutableList().apply {
                 add(to, removeAt(from))
             }
+            configManager.powerTabItems = orderedItems
         }
     }
 
@@ -97,24 +83,27 @@ fun PowerTabStyleSettingsView(configManager: ConfigManaging) {
                                 modifier = Modifier
                                     .weight(1f)
                                     .toggleable(
-                                        value = item in selectedItems,
+                                        value = item.isSelected,
                                         role = Role.Checkbox,
                                         onValueChange = { checked ->
-                                            selectedItems = if (checked) selectedItems + item else selectedItems - item
+                                            orderedItems = orderedItems.map {
+                                                if (it.id == item.id) it.copy(isSelected = checked) else it
+                                            }
+                                            configManager.powerTabItems = orderedItems
                                         }
                                     )
                                     .padding(vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(item, modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurface)
-                                Checkbox(checked = item in selectedItems, onCheckedChange = null)
+                                Text(item.item.title, modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurface)
+                                Checkbox(checked = item.isSelected, onCheckedChange = null)
                             }
 
                             IconButton(onClick = { moveItem(index, index - 1) }, enabled = index > 0) {
-                                Icon(Icons.Default.ArrowUpward, contentDescription = "Move $item up")
+                                Icon(Icons.Default.ArrowUpward, contentDescription = "Move ${item.item.title} up")
                             }
                             IconButton(onClick = { moveItem(index, index + 1) }, enabled = index < orderedItems.lastIndex) {
-                                Icon(Icons.Default.ArrowDownward, contentDescription = "Move $item down")
+                                Icon(Icons.Default.ArrowDownward, contentDescription = "Move ${item.item.title} down")
                             }
                         }
                         if (index < orderedItems.lastIndex) HorizontalDivider()
@@ -129,7 +118,10 @@ fun PowerTabStyleSettingsView(configManager: ConfigManaging) {
                     listOf(18, 28, 38).forEach { size ->
                         val selected = fontSize == size
                         OutlinedButton(
-                            onClick = { fontSize = size },
+                            onClick = {
+                                fontSize = size
+                                configManager.powerTabFontSize = size
+                            },
                             colors = ButtonDefaults.outlinedButtonColors(
                                 containerColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
                                 contentColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface

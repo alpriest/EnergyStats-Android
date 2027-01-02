@@ -23,6 +23,7 @@ import com.alpriest.energystats.shared.models.RefreshFrequency
 import com.alpriest.energystats.shared.models.SchedulePhaseV3
 import com.alpriest.energystats.shared.models.ScheduleTemplateV1
 import com.alpriest.energystats.shared.models.ScheduleTemplateV3
+import com.alpriest.energystats.shared.models.SelectablePowerTabItem
 import com.alpriest.energystats.shared.models.SelfSufficiencyEstimateMode
 import com.alpriest.energystats.shared.models.SolarRangeDefinitions
 import com.alpriest.energystats.shared.models.SolcastSettings
@@ -132,7 +133,9 @@ class SharedPreferencesConfigStore(private val sharedPreferences: SharedPreferen
         USE_ROLLING_SOLAR_FORECAST_TOTAL_FOR_TODAY,
         INSTALLATION_PURCHASE_PRICE,
         DEDUCT_INVERTER_CONSUMPTION_FROM_GRID_AVOIDED,
-        POWER_TAB_STYLE
+        POWER_TAB_STYLE,
+        POWER_TAB_FONT_SIZE,
+        POWER_TAB_ITEMS
     }
 
     // Local in-memory only
@@ -975,6 +978,27 @@ class SharedPreferencesConfigStore(private val sharedPreferences: SharedPreferen
         set(value) {
             sharedPreferences.edit {
                 putInt(SharedPreferenceDisplayKey.POWER_TAB_STYLE.name, value.value)
+            }
+        }
+
+    override var powerTabFontSize: Int
+        get() = sharedPreferences.getInt(SharedPreferenceDisplayKey.POWER_TAB_FONT_SIZE.name, 28)
+        set(value) {
+            sharedPreferences.edit {
+                putInt(SharedPreferenceDisplayKey.POWER_TAB_FONT_SIZE.name, value)
+            }
+        }
+
+    override var powerTabItems: List<SelectablePowerTabItem>
+        get() {
+            val data = sharedPreferences.getString(SharedPreferenceDisplayKey.POWER_TAB_ITEMS.name, null)
+                ?: return SelectablePowerTabItem.defaults
+
+            return Gson().fromJson(data, object : TypeToken<List<SelectablePowerTabItem>>() {}.type)
+        }
+        set(value) {
+            sharedPreferences.edit {
+                putString(SharedPreferenceDisplayKey.POWER_TAB_ITEMS.name, Gson().toJson(value))
             }
         }
 }

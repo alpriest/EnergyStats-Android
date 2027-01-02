@@ -3,7 +3,6 @@
 package com.alpriest.energystats.ui.flow.home
 
 import android.annotation.SuppressLint
-import android.app.Application
 import android.content.res.Configuration
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -28,7 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -50,12 +48,10 @@ import com.alpriest.energystats.shared.models.preview
 import com.alpriest.energystats.shared.network.DemoNetworking
 import com.alpriest.energystats.shared.services.CurrentValues
 import com.alpriest.energystats.shared.ui.PowerFlowNeutralText
-import com.alpriest.energystats.stores.WidgetDataSharer
 import com.alpriest.energystats.ui.flow.BannerAlertManager
 import com.alpriest.energystats.ui.flow.EarningsView
 import com.alpriest.energystats.ui.flow.LineOrientation
 import com.alpriest.energystats.ui.flow.PowerFlowLinePosition
-import com.alpriest.energystats.ui.flow.PowerFlowTabViewModel
 import com.alpriest.energystats.ui.flow.PowerFlowView
 import com.alpriest.energystats.ui.flow.PowerText
 import com.alpriest.energystats.ui.flow.battery.BatteryIconView
@@ -63,15 +59,17 @@ import com.alpriest.energystats.ui.flow.battery.BatteryPowerFlow
 import com.alpriest.energystats.ui.flow.energy
 import com.alpriest.energystats.ui.flow.grid.GridIconView
 import com.alpriest.energystats.ui.flow.grid.GridPowerFlowView
-import com.alpriest.energystats.ui.summary.DemoSolarForecasting
+import com.alpriest.energystats.ui.flow.powerflowstate.PendingUpdateMessageState
+import com.alpriest.energystats.ui.flow.powerflowstate.UiUpdateMessageState
 import com.alpriest.energystats.ui.theme.EnergyStatsTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import java.time.LocalDateTime
 
 @Composable
 fun LoadedPowerFlowView(
     configManager: ConfigManaging,
-    powerFlowViewModel: PowerFlowTabViewModel,
+    updateMessageStream: StateFlow<UiUpdateMessageState>,
     loadedPowerFlowViewModel: LoadedPowerFlowViewModel = viewModel(),
     appSettingsStream: StateFlow<AppSettings>,
 ) {
@@ -232,7 +230,7 @@ fun LoadedPowerFlowView(
             )
         }
 
-        UpdateMessage(powerFlowViewModel, appSettingsStream)
+        UpdateMessage(updateMessageStream, appSettingsStream)
     }
 }
 
@@ -295,8 +293,8 @@ private fun CT2FlowView(
 }
 
 @Composable
-fun UpdateMessage(viewModel: PowerFlowTabViewModel, appSettingsStream: StateFlow<AppSettings>) {
-    val updateState by viewModel.updateMessage.collectAsState()
+fun UpdateMessage(updateMessageStream: StateFlow<UiUpdateMessageState>, appSettingsStream: StateFlow<AppSettings>) {
+    val updateState by updateMessageStream.collectAsState()
     val appSettings = appSettingsStream.collectAsState().value
     var showLastUpdateTimestamp by remember { mutableStateOf(false) }
 
@@ -339,23 +337,15 @@ fun UpdateMessage(viewModel: PowerFlowTabViewModel, appSettingsStream: StateFlow
 @SuppressLint("ViewModelConstructorInComposable")
 @Preview(showBackground = true, widthDp = 380, heightDp = 640)
 @Composable
-fun SummaryPowerFlowViewPreview() {
-    val context = LocalContext.current
-    val application = context.applicationContext as Application
+fun LoadedPowerFlowViewPreview() {
+    val updateMessageStream = remember {
+        MutableStateFlow(UiUpdateMessageState(PendingUpdateMessageState(30, LocalDateTime.now())))
+    }
 
     EnergyStatsTheme(colorThemeMode = ColorThemeMode.Dark) {
         LoadedPowerFlowView(
             FakeConfigManager(),
-            PowerFlowTabViewModel(
-                application,
-                DemoNetworking(),
-                FakeConfigManager(),
-                MutableStateFlow(AppSettings.demo().copy(decimalPlaces = 3)),
-                WidgetDataSharer.preview(),
-                BannerAlertManager(),
-                { "apiKeyProvider" },
-                { DemoSolarForecasting() }
-            ),
+            updateMessageStream,
             loadedPowerFlowViewModel = LoadedPowerFlowViewModel(
                 currentValuesStream = MutableStateFlow(
                     CurrentValues(

@@ -2,7 +2,6 @@
 
 package com.alpriest.energystats.ui.flow
 
-import android.annotation.SuppressLint
 import android.app.Application
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -11,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.remember
@@ -23,39 +23,27 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RadialGradientShader
 import androidx.compose.ui.graphics.Shader
 import androidx.compose.ui.graphics.ShaderBrush
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.alpriest.energystats.preview.FakeConfigManager
-import com.alpriest.energystats.preview.FakeUserManager
 import com.alpriest.energystats.services.trackScreenView
 import com.alpriest.energystats.shared.R
 import com.alpriest.energystats.shared.config.ConfigManaging
 import com.alpriest.energystats.shared.models.AppSettings
-import com.alpriest.energystats.shared.models.ColorThemeMode
 import com.alpriest.energystats.shared.models.LoadState
-import com.alpriest.energystats.shared.models.demo
-import com.alpriest.energystats.shared.network.DemoNetworking
+import com.alpriest.energystats.shared.models.PowerTabStyle
 import com.alpriest.energystats.shared.network.Networking
 import com.alpriest.energystats.shared.ui.Sunny
-import com.alpriest.energystats.stores.WidgetDataSharer
 import com.alpriest.energystats.stores.WidgetDataSharing
 import com.alpriest.energystats.tabs.TopBarSettings
 import com.alpriest.energystats.ui.LoadingView
 import com.alpriest.energystats.ui.flow.home.LoadedPowerFlowViewModel
-import com.alpriest.energystats.ui.flow.home.previewLoadedPowerFlowViewModel
 import com.alpriest.energystats.ui.helpers.ErrorView
 import com.alpriest.energystats.ui.login.UserManaging
-import com.alpriest.energystats.ui.settings.inverter.schedule.templates.TemplateStore
 import com.alpriest.energystats.ui.settings.inverter.schedule.templates.TemplateStoring
 import com.alpriest.energystats.ui.settings.solcast.SolcastCaching
-import com.alpriest.energystats.ui.summary.DemoSolarForecasting
-import com.alpriest.energystats.ui.theme.EnergyStatsTheme
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
@@ -131,6 +119,7 @@ class LatestDataTabView(
         val errorBackground = remember { largeRadialGradient(listOf(Color.Red.copy(alpha = 0.7f), Color.Transparent)) }
         topBarSettings.value = TopBarSettings(false, "", {}, null)
         val coroutineScope = rememberCoroutineScope()
+        val appSettings = appSettingsStream.collectAsStateWithLifecycle().value
 
         val uiState = viewModel.uiState.collectAsStateWithLifecycle().value.state
         val showSunnyBackground = appSettingsStream.collectAsStateWithLifecycle().value.showSunnyBackground
@@ -152,16 +141,29 @@ class LatestDataTabView(
             when (uiState) {
                 is PowerFlowLoadState.Active -> LoadingView(stringResource(R.string.loading), stringResource(R.string.still_loading))
                 is PowerFlowLoadState.Loaded ->
-                    // Switch here
-                    LoadedLatestDataAsListView(
-                        viewModel,
-                        configManager,
-                        uiState.viewModel,
-                        appSettingsStream,
-                        network,
-                        userManager,
-                        templateStore
-                    )
+                    when (appSettings.powerTabStyle) {
+                        PowerTabStyle.Flow -> LoadedLatestDataAsFlowView(
+                            viewModel,
+                            configManager,
+                            uiState.viewModel,
+                            appSettingsStream,
+                            network,
+                            userManager,
+                            templateStore
+                        )
+
+                        PowerTabStyle.List -> LoadedLatestDataAsListView(
+                            viewModel,
+                            configManager,
+                            uiState.viewModel,
+                            appSettingsStream,
+                            network,
+                            userManager,
+                            templateStore
+                        )
+
+                        PowerTabStyle.Grid -> Text("TODO")
+                    }
 
                 is PowerFlowLoadState.Error -> ErrorView(
                     uiState.ex,
@@ -174,37 +176,6 @@ class LatestDataTabView(
 
             BannerView(viewModel.bannerAlertStream)
         }
-    }
-}
-
-@SuppressLint("ViewModelConstructorInComposable")
-@Preview(showBackground = true, heightDp = 700)
-@Composable
-fun PowerFlowTabLatestDataAsFlowViewPreview() {
-    val context = LocalContext.current
-    val application = context.applicationContext as Application
-    val powerFlowTabViewModel = PowerFlowTabViewModel(
-        application,
-        DemoNetworking(),
-        FakeConfigManager(),
-        MutableStateFlow(AppSettings.demo()),
-        WidgetDataSharer.preview(),
-        BannerAlertManager(),
-        { "apiKeyProvider" },
-        { DemoSolarForecasting() }
-    )
-    val appSettingsStream = MutableStateFlow(AppSettings.demo())
-
-    EnergyStatsTheme(colorThemeMode = ColorThemeMode.Light) {
-        LoadedLatestDataAsFlowView(
-            viewModel = powerFlowTabViewModel,
-            FakeConfigManager(),
-            previewLoadedPowerFlowViewModel,
-            appSettingsStream,
-            DemoNetworking(),
-            FakeUserManager(),
-            TemplateStore(FakeConfigManager())
-        )
     }
 }
 

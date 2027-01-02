@@ -16,6 +16,7 @@ import com.alpriest.energystats.shared.models.ParameterGroup
 import com.alpriest.energystats.shared.models.PowerFlowStringsSettings
 import com.alpriest.energystats.shared.models.PowerStationDetail
 import com.alpriest.energystats.shared.models.PowerTabStyle
+import com.alpriest.energystats.shared.models.SelectablePowerTabItem
 import com.alpriest.energystats.shared.models.RefreshFrequency
 import com.alpriest.energystats.shared.models.ScheduleTemplateV3
 import com.alpriest.energystats.shared.models.SelfSufficiencyEstimateMode
@@ -106,6 +107,8 @@ interface StoredConfig {
     var installationPurchasePrice: Double
     var deductInverterConsumptionFromGridAvoided: Boolean
     var powerTabStyle: PowerTabStyle
+    var powerTabFontSize: Int
+    var powerTabItems: List<SelectablePowerTabItem>
 }
 
 interface CurrentStatusCalculatorConfig {
